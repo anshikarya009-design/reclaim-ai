@@ -1,0 +1,49 @@
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+logs/
+
+# Raw and temporary datasets
+data/raw/*
+data/temp/*
+
+# Generated processed datasets and reports
+data/processed/*
+!data/processed/.gitkeep
+
+# Generated synthetic datasets (keep generator scripts)
+data/synthetic/*.csv
+
+# Trained models and generated predictions
+ml/models/*
+!ml/models/.gitkeep
+
+# Simulated output
+simulator/simulated_actions.json
+
+# OS files
+.DS_Store
+Thumbs.db
