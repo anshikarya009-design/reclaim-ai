@@ -28,7 +28,32 @@ st.set_page_config(
 
 
 # ==========================================
-# 2. LOAD TRACE DATA
+# 2. TARGETED DOWNLOAD BUTTON TEXT FIX
+# ==========================================
+
+st.markdown(
+    """
+    <style>
+    [data-testid="stDownloadButton"] button,
+    [data-testid="stDownloadButton"] button *,
+    [data-testid="stDownloadButton"] button p,
+    [data-testid="stDownloadButton"] button span {
+        color: #FFFFFF !important;
+        opacity: 1 !important;
+    }
+
+    [data-testid="stDownloadButton"] button svg {
+        fill: #FFFFFF !important;
+        stroke: #FFFFFF !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# ==========================================
+# 3. LOAD TRACE DATA
 # ==========================================
 
 @st.cache_data
@@ -49,7 +74,7 @@ report = load_trace_data()
 
 
 # ==========================================
-# 3. HEADER
+# 4. HEADER
 # ==========================================
 
 st.title("🔍 RECLAIM AI — Agent Trace Explorer")
@@ -68,7 +93,7 @@ if report is None:
 
 
 # ==========================================
-# 4. METRICS
+# 5. METRICS
 # ==========================================
 
 traces = report.get("traces", [])
@@ -102,7 +127,7 @@ col4.metric("Action Audit Events", len(action_traces))
 
 
 # ==========================================
-# 5. AGENT STATUS TABLE
+# 6. AGENT STATUS TABLE
 # ==========================================
 
 st.divider()
@@ -154,7 +179,7 @@ else:
 
 
 # ==========================================
-# 6. INDIVIDUAL AGENT TRACE
+# 7. INDIVIDUAL AGENT TRACE
 # ==========================================
 
 st.divider()
@@ -221,7 +246,7 @@ if agent_traces:
 
 
 # ==========================================
-# 7. ACTION AUDIT EXPLORER
+# 8. ACTION AUDIT EXPLORER
 # ==========================================
 
 st.divider()
@@ -253,7 +278,7 @@ else:
 
 
 # ==========================================
-# 8. EXECUTION SEQUENCE
+# 9. EXECUTION SEQUENCE
 # ==========================================
 
 st.divider()
@@ -284,7 +309,7 @@ if agent_traces:
 
 
 # ==========================================
-# 9. TRACE DETAILS
+# 10. TRACE DETAILS
 # ==========================================
 
 st.divider()
@@ -295,7 +320,7 @@ with st.expander("View Complete Trace JSON"):
 
 
 # ==========================================
-# 10. DOWNLOAD
+# 11. DOWNLOAD
 # ==========================================
 
 st.download_button(
@@ -307,7 +332,7 @@ st.download_button(
 
 
 # ==========================================
-# 11. FOOTER
+# 12. FOOTER
 # ==========================================
 
 st.caption(

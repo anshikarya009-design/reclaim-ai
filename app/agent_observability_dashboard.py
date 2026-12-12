@@ -23,7 +23,32 @@ st.set_page_config(
 
 
 # ==========================================
-# 2. REPORT FILES
+# 2. TARGETED DOWNLOAD BUTTON TEXT FIX
+# ==========================================
+
+st.markdown(
+    """
+    <style>
+    [data-testid="stDownloadButton"] button,
+    [data-testid="stDownloadButton"] button *,
+    [data-testid="stDownloadButton"] button p,
+    [data-testid="stDownloadButton"] button span {
+        color: #FFFFFF !important;
+        opacity: 1 !important;
+    }
+
+    [data-testid="stDownloadButton"] button svg {
+        fill: #FFFFFF !important;
+        stroke: #FFFFFF !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# ==========================================
+# 3. REPORT FILES
 # ==========================================
 
 REPORT_FILES = {
@@ -63,7 +88,7 @@ REPORT_FILES = {
 
 
 # ==========================================
-# 3. DATA LOADING
+# 4. DATA LOADING
 # ==========================================
 
 @st.cache_data
@@ -108,7 +133,7 @@ simulated_actions = load_json(
 
 
 # ==========================================
-# 4. HEADER
+# 5. HEADER
 # ==========================================
 
 st.title("🧠 RECLAIM AI — Agent Observability")
@@ -127,7 +152,7 @@ st.divider()
 
 
 # ==========================================
-# 5. REPORT STATUS
+# 6. REPORT STATUS
 # ==========================================
 
 st.subheader("Agent and Workflow Status")
@@ -178,7 +203,7 @@ st.plotly_chart(
 
 
 # ==========================================
-# 6. WORKFLOW REPORT INSPECTOR
+# 7. WORKFLOW REPORT INSPECTOR
 # ==========================================
 
 st.divider()
@@ -208,7 +233,7 @@ else:
 
 
 # ==========================================
-# 7. ACTION AUDIT LOG
+# 8. ACTION AUDIT LOG
 # ==========================================
 
 st.divider()
@@ -267,7 +292,7 @@ else:
 
 
 # ==========================================
-# 8. SIMULATED ACTION INSPECTOR
+# 9. SIMULATED ACTION INSPECTOR
 # ==========================================
 
 st.divider()
@@ -290,7 +315,7 @@ else:
 
 
 # ==========================================
-# 9. ERROR AND RELIABILITY INSPECTOR
+# 10. ERROR AND RELIABILITY INSPECTOR
 # ==========================================
 
 st.divider()
@@ -313,7 +338,7 @@ else:
 
 
 # ==========================================
-# 10. DOWNLOAD STATUS REPORT
+# 11. DOWNLOAD STATUS REPORT
 # ==========================================
 
 st.divider()

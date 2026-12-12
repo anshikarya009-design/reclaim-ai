@@ -28,7 +28,39 @@ st.set_page_config(
 
 
 # ==========================================
-# 2. LOAD REPORT
+# 2. TARGETED TEXT VISIBILITY FIX
+# ==========================================
+
+st.markdown(
+    """
+    <style>
+
+    /* KPI delta text inside blue bars */
+    [data-testid="stMetricDelta"],
+    [data-testid="stMetricDelta"] *,
+    [data-testid="stMetricDelta"] svg {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
+        opacity: 1 !important;
+    }
+
+    /* Download button text - visible without hovering */
+    [data-testid="stDownloadButton"] button,
+    [data-testid="stDownloadButton"] button *,
+    [data-testid="stDownloadButton"] button p,
+    [data-testid="stDownloadButton"] button span {
+        color: #FFFFFF !important;
+        opacity: 1 !important;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# ==========================================
+# 3. LOAD REPORT
 # ==========================================
 
 @st.cache_data
@@ -44,7 +76,7 @@ report = load_report()
 
 
 # ==========================================
-# 3. DASHBOARD HEADER
+# 4. DASHBOARD HEADER
 # ==========================================
 
 st.title("📊 RECLAIM AI — Business Impact Dashboard")
@@ -74,7 +106,7 @@ df = pd.DataFrame([baseline] + scenarios)
 
 
 # ==========================================
-# 4. DATA DISCLAIMER
+# 5. DATA DISCLAIMER
 # ==========================================
 
 st.warning(
@@ -85,7 +117,7 @@ st.warning(
 
 
 # ==========================================
-# 5. KEY PERFORMANCE INDICATORS
+# 6. KEY PERFORMANCE INDICATORS
 # ==========================================
 
 st.subheader("Business Overview")
@@ -114,7 +146,7 @@ col4.metric(
 
 
 # ==========================================
-# 6. SCENARIO SELECTION
+# 7. SCENARIO SELECTION
 # ==========================================
 
 st.divider()
@@ -160,7 +192,7 @@ col3.metric(
 
 
 # ==========================================
-# 7. REVENUE COMPARISON
+# 8. REVENUE COMPARISON
 # ==========================================
 
 st.divider()
@@ -197,7 +229,7 @@ st.plotly_chart(
 
 
 # ==========================================
-# 8. CONVERSION RATE COMPARISON
+# 9. CONVERSION RATE COMPARISON
 # ==========================================
 
 st.subheader("Estimated Conversion Rate")
@@ -236,7 +268,7 @@ st.plotly_chart(
 
 
 # ==========================================
-# 9. INTERVENTION COST COMPARISON
+# 10. INTERVENTION COST COMPARISON
 # ==========================================
 
 st.subheader("Estimated Intervention Costs")
@@ -272,7 +304,7 @@ st.plotly_chart(
 
 
 # ==========================================
-# 10. FULL COMPARISON TABLE
+# 11. FULL COMPARISON TABLE
 # ==========================================
 
 st.divider()
@@ -310,7 +342,7 @@ st.dataframe(
 
 
 # ==========================================
-# 11. BEST PERFORMING SCENARIO
+# 12. BEST PERFORMING SCENARIO
 # ==========================================
 
 st.divider()
@@ -331,7 +363,7 @@ for position, item in enumerate(ranked, start=1):
 
 
 # ==========================================
-# 12. ASSUMPTIONS AND LIMITATIONS
+# 13. ASSUMPTIONS AND LIMITATIONS
 # ==========================================
 
 with st.expander("View Simulation Assumptions and Limitations"):
@@ -350,7 +382,7 @@ with st.expander("View Simulation Assumptions and Limitations"):
 
 
 # ==========================================
-# 13. DOWNLOAD REPORT
+# 14. DOWNLOAD REPORT
 # ==========================================
 
 st.divider()

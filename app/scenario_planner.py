@@ -28,7 +28,39 @@ st.set_page_config(
 
 
 # ==========================================
-# 2. LOAD REPORT
+# 2. TARGETED TEXT VISIBILITY FIX
+# ==========================================
+
+st.markdown(
+    """
+    <style>
+
+    /* KPI delta text inside blue bars */
+    [data-testid="stMetricDelta"],
+    [data-testid="stMetricDelta"] *,
+    [data-testid="stMetricDelta"] svg {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
+        opacity: 1 !important;
+    }
+
+    /* Download button text - visible without hovering */
+    [data-testid="stDownloadButton"] button,
+    [data-testid="stDownloadButton"] button *,
+    [data-testid="stDownloadButton"] button p,
+    [data-testid="stDownloadButton"] button span {
+        color: #FFFFFF !important;
+        opacity: 1 !important;
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
+# ==========================================
+# 3. LOAD REPORT
 # ==========================================
 
 @st.cache_data
@@ -66,7 +98,7 @@ st.warning(
 
 
 # ==========================================
-# 3. BASELINE INFORMATION
+# 4. BASELINE INFORMATION
 # ==========================================
 
 st.subheader("Baseline Business Assumptions")
@@ -90,7 +122,7 @@ col3.metric(
 
 
 # ==========================================
-# 4. USER-CONTROLLED ASSUMPTIONS
+# 5. USER-CONTROLLED ASSUMPTIONS
 # ==========================================
 
 st.divider()
@@ -152,7 +184,7 @@ with col2:
 
 
 # ==========================================
-# 5. CALCULATE SCENARIO
+# 6. CALCULATE SCENARIO
 # ==========================================
 
 base_conversion = baseline["conversion_rate"]
@@ -214,7 +246,7 @@ incremental_revenue = (
 
 
 # ==========================================
-# 6. DISPLAY RESULTS
+# 7. DISPLAY RESULTS
 # ==========================================
 
 st.divider()
@@ -241,7 +273,7 @@ col3.metric(
 
 
 # ==========================================
-# 7. BASELINE VS SCENARIO
+# 8. BASELINE VS SCENARIO
 # ==========================================
 
 comparison = pd.DataFrame({
@@ -272,7 +304,7 @@ st.dataframe(
 
 
 # ==========================================
-# 8. VISUAL COMPARISON
+# 9. VISUAL COMPARISON
 # ==========================================
 
 chart_data = pd.DataFrame({
@@ -304,7 +336,7 @@ st.plotly_chart(
 
 
 # ==========================================
-# 9. BUSINESS INTERPRETATION
+# 10. BUSINESS INTERPRETATION
 # ==========================================
 
 st.divider()
@@ -345,7 +377,7 @@ st.write(
 
 
 # ==========================================
-# 10. DOWNLOAD SCENARIO
+# 11. DOWNLOAD SCENARIO
 # ==========================================
 
 scenario_report = {
