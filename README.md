@@ -428,3 +428,28 @@ Developed as an engineering and AI portfolio project.
 ## Disclaimer
 
 This project is developed for educational, analytical, and demonstration purposes. Synthetic datasets and illustrative simulations are not evidence of actual business performance.
+
+## 📸 Dashboard Preview
+
+RECLAIM AI provides a unified command center for monitoring e-commerce performance, analysing customer behaviour, investigating returns, and evaluating AI-driven business interventions.
+
+### 1. Command Center
+![RECLAIM AI Command Center](docs/screenshots/command_center.png)
+
+### 2. E-Commerce Analytics
+![E-Commerce Analytics](docs/screenshots/ecommerce_analytics.png)
+
+### 3. Review Intelligence
+![Review Intelligence](docs/screenshots/review_intelligence.png)
+
+### 4. Business Impact
+![Business Impact](docs/screenshots/business_impact.png)
+
+### 5. Scenario Planner
+![Scenario Planner](docs/screenshots/scenario_planner.png)
+
+### 6. Agent Observability
+![Agent Observability](docs/screenshots/agent_observability.png)
+
+### 7. Agent Trace Explorer
+![Agent Trace Explorer](docs/screenshots/agent_trace_explorer.png)
