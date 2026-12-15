@@ -134,3 +134,17 @@ The project includes eight specialised agents:
                     |
                     v
             STREAMLIT COMMAND CENTER
+
+## 📊 Project Presentation
+
+Explore the complete RECLAIM AI project through this 10-slide presentation.
+
+📥 **[View / Download RECLAIM AI Project Presentation](docs/RECLAIM_AI_Project_Presentation.pptx)**
+
+The presentation covers:
+- Project overview and business problem
+- Proposed AI solution and system architecture
+- Eight specialist AI agents
+- End-to-end workflow and human approval
+- Dashboard modules and key features
+- Technology stack, business value and future scope
